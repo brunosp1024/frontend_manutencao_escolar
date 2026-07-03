@@ -1,0 +1,22 @@
+services:
+
+  app:
+
+    build:
+      context: .
+      dockerfile: docker/node/Dockerfile
+
+    container_name: next-app
+
+    working_dir: /app
+
+    ports:
+      - "3000:3000"
+
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+    stdin_open: true
+
+    tty: true
